@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3SG GROUP | Corporate Ecosystem</title>
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="media/favicon-16x16.png">
+    <link rel="shortcut icon" href="media/favicon.ico">
+
+    <!-- Scripts de votre Stack Technique -->
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --bg: #050505; --text: #ffffff; --primary: #e31e24; --card-bg: rgba(255, 255, 255, 0.02); }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+        /* HEADER & NAVIGATION */
+        header { position: fixed; top: 0; width: 100%; padding: 40px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; mix-blend-mode: difference; }
+        .logo { font-weight: 900; letter-spacing: -1px; font-size: 1.5rem; text-decoration: none; color: #fff; }
+        .logo span { color: var(--primary); }
+        .tagline { font-weight: 700; letter-spacing: 2px; font-size: 0.75rem; text-transform: uppercase; opacity: 0.6; }
+
+        /* HERO SECTION */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 8%; position: relative; }
+        .hero h1 { font-size: clamp(3rem, 10vw, 10rem); line-height: 0.85; font-weight: 900; text-transform: uppercase; letter-spacing: -0.05em; }
+        .outline { -webkit-text-stroke: 1px #fff; color: transparent; }
+        .hero p { font-size: clamp(0.9rem, 2vw, 1.3rem); font-weight: 400; max-width: 650px; opacity: 0.5; line-height: 1.6; margin-top: 40px; }
+
+        /* HUB / SUBSIDIARIES SECTION */
+        .hub-section { padding: 140px 8% 80px; background: #0a0a0a; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+        .section-title { font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; text-transform: uppercase; margin-bottom: 60px; letter-spacing: -2px; }
+        
+        .subsidiaries-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        
+        /* INTERACTIVE CARDS */
+        .sub-card { 
+            background: var(--card-bg); 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            padding: 50px 40px; 
+            border-radius: 12px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            min-height: 380px; 
+            text-decoration: none; 
+            color: #fff;
+            transition: border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.6s ease;
+        }
+        .sub-card:hover { 
+            border-color: var(--primary); 
+            background: rgba(255, 255, 255, 0.04); 
+            transform: translateY(-5px);
+        }
+        
+        .sub-meta .sub-logo { font-size: 2.2rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 10px; }
+        .sub-meta .sub-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--primary); }
+        
+        .sub-card p { font-size: 0.95rem; opacity: 0.5; line-height: 1.6; margin: 40px 0; transition: opacity 0.3s; }
+        .sub-card:hover p { opacity: 0.8; }
+        
+        .sub-link { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; }
+        .sub-link::after { content: '→'; transform: translateX(0); transition: transform 0.3s; }
+        .sub-card:hover .sub-link::after { transform: translateX(5px); }
+
+        /* FOOTER */
+        footer { padding: 100px 8%; background: var(--bg); border-top: 1px solid #111; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+        footer h2 { font-size: 2.5rem; font-weight: 900; }
+        .footer-right { display: flex; gap: 60px; }
+        .footer-col h4 { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.4; margin-bottom: 20px; }
+        .footer-col a, .footer-col p { display: block; color: #fff; text-decoration: none; font-size: 0.9rem; opacity: 0.7; margin-bottom: 12px; transition: 0.3s; }
+        .footer-col a:hover { opacity: 1; color: var(--primary); }
+
+        @media (max-width: 768px) {
+            header { padding: 25px 5%; }
+            footer { flex-direction: column; }
+            .footer-right { flex-direction: column; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">3SG<span>GROUP</span></a>
+        <div class="tagline">Holding Ecosystem</div>
+    </header>
+
+    <main>
+        <!-- Vision Institutionnelle globale -->
+        <section class="hero">
+            <h1 class="gsap-reveal">SHAPING</h1>
+            <h1 class="gsap-reveal outline">INTEGRATED</h1>
+            <h1 class="gsap-reveal" style="color: var(--primary);">ANSWERS.</h1>
+            <p class="gsap-reveal">
+                Since 2002, 3SG GROUP has unified industry-leading specialized entities into a powerful integrated ecosystem, mastering creative tech, marketing, media strategy, and digital brand elevation.
+            </p>
+        </section>
+
+        <!-- GRID INTERACTIVE DES FILIALES -->
+        <section class="hub-section" id="ecosystem-hub">
+            <h2 class="section-title reveal-trigger">Our Entities.</h2>
+            
+            <div class="subsidiaries-grid">
+                
+                <!-- Filiale 1: 3SG Agency -->
+                <a href="https://3sg.tn" target="_blank" class="sub-card gsap-card">
+                    <div class="sub-meta">
+                        <div class="sub-logo">3SG.</div>
+                        <div class="sub-type">Creative & Brand Strategy</div>
+                    </div>
+                    <p>The core historical engine. Driving impactful communications, high-conversion brand activations, and full-funnel retail advertising solutions.</p>
+                    <div class="sub-link">Explore Agency</div>
+                </a>
+
+                <!-- Filiale 2: OMD -->
+                <a href="https://www.omd.com" target="_blank" class="sub-card gsap-card">
+                    <div class="sub-meta">
+                        <div class="sub-logo">OMD.</div>
+                        <div class="sub-type">Media & Performance Strategy</div>
+                    </div>
+                    <p>Global media expertise deployed locally. Turning target insights and deeply analyzed analytics into high-impact regional media planning.</p>
+                    <div class="sub-link">Go to OMD</div>
+                </a>
+
+                <!-- Filiale 3: Ykone -->
+                <a href="https://ykone.com" target="_blank" class="sub-card gsap-card">
+                    <div class="sub-meta">
+                        <div class="sub-logo">YKONE.</div>
+                        <div class="sub-type">Influencer & Digital Marketing</div>
+                    </div>
+                    <p>International network leader in premium influencer marketing. Connecting world-class brands with tailored digital storytelling and content creator strategies.</p>
+                    <div class="sub-link">Discover Ykone</div>
+                </a>
+
+                <!-- Filiale 4: 3P -->
+                <a href="https://3-p.tn" target="_blank" class="sub-card gsap-card">
+                    <div class="sub-meta">
+                        <div class="sub-logo">3P.</div>
+                        <div class="sub-type">Production & Event Architecture</div>
+                    </div>
+                    <p>Transforming complex concepts into striking real-world experiences. High-tier cinematic video production, event architecture, and operations.</p>
+                    <div class="sub-link">View Productions</div>
+                </a>
+
+                <!-- Filiale 5: Horama -->
+                <a href="https://horama.tn" target="_blank" class="sub-card gsap-card">
+                    <div class="sub-meta">
+                        <div class="sub-logo">HORAMA.</div>
+                        <div class="sub-type">Strategic Advisory</div>
+                    </div>
+                    <p>High-level consultancy assisting corporate businesses, handling brand transformation pipelines, market entrance intelligence, and board advisory.</p>
+                    <div class="sub-link">Consult Website</div>
+                </a>
+
+                <!-- Filiale 6: Creative Adschool -->
+                <a href="https://www.creativeadschool.com" target="_blank" class="sub-card gsap-card">
+                    <div class="sub-meta">
+                        <div class="sub-logo">ADS.</div>
+                        <div class="sub-type">Elite Talent Training</div>
+                    </div>
+                    <p>Investing in the future of our industry. Up-skilling and training next-generation creative directors, designers, and communications strategists.</p>
+                    <div class="sub-link">Visit Academy</div>
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>
+            <h2>3SG GROUP.</h2>
+            <p style="opacity: 0.4; margin-top: 10px; font-size: 0.8rem;">© 2026 3SG Holding. All rights reserved.</p>
+        </div>
+        <div class="footer-right">
+            <div class="footer-col">
+                <h4>Inquiries</h4>
+                <p>E. holding@3sggroup.com</p>
+                <p>T. +216 71 656 015</p>
+            </div>
+            <div class="footer-col">
+                <h4>Network Sites</h4>
+                <a href="https://3sg.tn" target="_blank">3SG Agency</a>
+                <a href="https://3-p.tn" target="_blank">3P Production</a>
+                <a href="https://horama.tn" target="_blank">Horama Strategic</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Scroll initialization (Lenis)
+        const lenis = new Lenis();
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // Intro Animations (GSAP)
+        gsap.from(".gsap-reveal", { 
+            y: 50, 
+            opacity: 0, 
+            duration: 1.2, 
+            stagger: 0.15, 
+            ease: "power4.out" 
+        });
+
+        // Animation d'apparition séquentielle des cartes au Scroll
+        gsap.from(".gsap-card", {
+            scrollTrigger: {
+                trigger: "#ecosystem-hub",
+                start: "top 75%", // Déclenche l'animation quand le haut du hub atteint 75% de l'écran
+            },
+            y: 60,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.1,
+            ease: "power3.out"
+        });
+    </script>
+</body>
+</html>
